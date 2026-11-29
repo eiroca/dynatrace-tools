@@ -58,7 +58,7 @@ public abstract class AppMonPluginMonitor extends AppMonPlugin implements Monito
   public Status monitor(final AppMonContext<MonitorEnvironment> context, final String host) throws Exception {
     Status status = new Status(Status.StatusCode.Success);
     if (AppMonPluginMonitor.monitorClass != null) {
-      final IServerMonitor monitor = (IServerMonitor)AppMonPluginMonitor.monitorClass.newInstance();
+      final IServerMonitor monitor = (IServerMonitor)AppMonPluginMonitor.monitorClass.getDeclaredConstructor().newInstance();
       try {
         final List<MetricGroup> groups = new ArrayList<>();
         monitor.setup(context);

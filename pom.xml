@@ -3,7 +3,7 @@
   <name>dynatrace-tools</name>
   <groupId>net.eiroca</groupId>
   <artifactId>dynatrace-tools</artifactId>
-  <version>1.17.3</version>
+  <version>1.17.4</version>
   <packaging>pom</packaging>
   <organization>
     <name>net.eiroca</name>
@@ -14,9 +14,9 @@
     <jdk.version>17</jdk.version>
     <!-- library internal  -->
     <cavour.version>0.0.1</cavour.version>
-    <eJDBCDrivers.version>1.${jdk.version}.3</eJDBCDrivers.version>
-    <eLib.version>1.${jdk.version}.3</eLib.version>
-    <eLicense.version>1.${jdk.version}.3</eLicense.version>
+    <eJDBCDrivers.version>1.${jdk.version}.4</eJDBCDrivers.version>
+    <eLib.version>1.${jdk.version}.4</eLib.version>
+    <eLicense.version>1.${jdk.version}.4</eLicense.version>
     <!-- library external  -->
     <activemq.version>5.7.0</activemq.version>
     <asynchbase.version>1.8.2</asynchbase.version>

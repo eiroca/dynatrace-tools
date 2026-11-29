@@ -17,7 +17,7 @@
 package net.eiroca.library.dynatrace.lib.oneagent;
 
 import java.text.MessageFormat;
-import java.util.concurrent.TimeUnit;
+import java.time.Duration;
 import org.apache.http.HttpHost;
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
@@ -42,8 +42,8 @@ public class OneAgentServer extends DynatraceServer {
   public OneAgentServer(final String server, final String token, final int version, final HttpHost proxy) {
     super(server, "Api-Token " + token, proxy);
     basePrefix = MessageFormat.format(OneAgentServer.FMT_BASEPREFIX, version);
-    deviceCache = CacheBuilder.newBuilder().maximumSize(OneAgentServer.CACHE_SIZE).expireAfterAccess(OneAgentServer.CACHE_EXPIRATION, TimeUnit.MINUTES).build();
-    metricCache = CacheBuilder.newBuilder().maximumSize(OneAgentServer.CACHE_SIZE).expireAfterAccess(OneAgentServer.CACHE_EXPIRATION, TimeUnit.MINUTES).build();
+    deviceCache = CacheBuilder.newBuilder().maximumSize(OneAgentServer.CACHE_SIZE).expireAfterAccess(Duration.ofMinutes(OneAgentServer.CACHE_EXPIRATION)).build();
+    metricCache = CacheBuilder.newBuilder().maximumSize(OneAgentServer.CACHE_SIZE).expireAfterAccess(Duration.ofMinutes(OneAgentServer.CACHE_EXPIRATION)).build();
   }
 
   public DTDevice createDevice(final String host) {
